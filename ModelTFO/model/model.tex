@@ -1,0 +1,104 @@
+\documentclass[12pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{geometry}
+\geometry{a4paper, margin=2cm}
+\begin{document}
+
+\section*{Modelado termodinámico de la formación de triplex de ADN paralelo (enlaces Hoogsteen)}
+
+\subsection*{Paso 1: Formación de un triplex de ADN paralelo en condiciones ácidas}
+
+En secuencias polipurina--polipirimidina del ADN, es posible formar una \emph{triple hélice} al unirse una tercera hebra al surco mayor de una doble hélice tradicional Watson-Crick. Para el caso de un \emph{triplex paralelo de motivo pirimidina}, la tercera hebra es rica en pirimidinas (timina y citosina) y se orienta de manera paralela a la hebra purínica de la doble hélice, estableciendo puentes de hidrógeno tipo Hoogsteen. 
+
+Típicamente, los tripletes formados son:
+\[
+\text{T} \cdot (\text{A--T}), \quad\text{y}\quad \text{C}^+ \cdot (\text{G--C}),
+\]
+donde la citosina se protona (C$^+$) para formar enlaces de hidrógeno adicionales con la guanina. A pH ácido, la concentración de protones favorece que las citosinas de la tercera hebra se encuentren en su forma protonada, estabilizando el triplex. 
+
+\subsection*{Paso 2: Parámetros termodinámicos principales}
+
+La formación de un triplex se describe mediante parámetros habituales:
+
+\begin{itemize}
+  \item \textbf{Constante de equilibrio} $K_{\mathrm{eq}}$, donde la reacción global puede representarse de forma muy simplificada como
+  \[
+    \text{Doble hélice} + \text{Hebra}_3 \;\rightleftharpoons\; \text{Triplex}.
+  \]
+  Sin embargo, cuando se considera la protonación, la reacción completa es:
+  \[
+    \text{Doble hélice} + \text{Hebra}_3 + n\,\mathrm{H}^+ \;\rightleftharpoons\; \text{Triplex (con C}^+).
+  \]
+  \item \textbf{Energía libre estándar de formación} $(\Delta G^\circ)$, que se relaciona con $K_{\mathrm{eq}}$ según
+  \[
+    \Delta G^\circ = -RT \,\ln K_{\mathrm{eq}},
+  \]
+  siendo $R$ la constante de los gases y $T$ la temperatura absoluta en Kelvin.
+  \item \textbf{Entalpía} $(\Delta H^\circ)$ y \textbf{Entropía} $(\Delta S^\circ)$, que describen la contribución calórica y el orden/desorden en la formación del triplex.
+  \item \textbf{Efecto del pH}, crucial en el caso de triplex pirimidina: la protonación de citosina ($\text{C}^+ \leftrightharpoons \text{C} + \mathrm{H}^+$) resulta vital para formar enlaces Hoogsteen adicionales.
+\end{itemize}
+
+\subsection*{Paso 3: Modelos de estabilidad para triplex de ADN}
+
+Para predecir la estabilidad del triplex, se extienden los modelos de \emph{vecinos más cercanos} (nearest-neighbor) del ADN dúplex con parámetros experimentales adicionales:
+
+\begin{itemize}
+  \item \emph{Contribuciones específicas} por cada triplete T$\cdot$A--T y C$^+\cdot$G--C.
+  \item \emph{Penalizaciones} por la presencia de citosinas consecutivas (p. ej., repulsión electrostática de cargas positivas cercanas).
+  \item Un \emph{término de nucleación} que refleja el costo inicial de formación de la triple hélice.
+  \item \emph{Dependencia de pH}, incorporada porque la fracción de citosinas protonadas varía según $\mathrm{pH}$ y el pK$_a$ de la citosina en ese entorno.
+\end{itemize}
+
+\subsection*{Paso 4: Datos empíricos relevantes}
+
+Experimentos de fusión térmica y calorimetría diferencial de barrido han permitido estimar valores de $\Delta H^\circ$, $\Delta S^\circ$ y $\Delta G^\circ$ para distintos triplex. En condiciones ácidas (pH$\approx5$) y fuerza iónica alta, el triplete C$^+$--G--C aporta mayor estabilización que T--A--T. Además:
+\begin{itemize}
+  \item La pK$_a$ de la citosina en un triplex suele situarse en torno a 4.5--5.0, de modo que a pH por debajo de este valor la protonación se ve favorecida.
+  \item La presencia de iones (Na$^+$, Mg$^{2+}$) y la temperatura también afectan la estabilidad.
+\end{itemize}
+
+\subsection*{Paso 5: Ecuación general de la energía libre de formación del triplex}
+
+Sea un triplex con:
+\[
+n_{\mathrm{TAT}} \quad \text{tripletes T--A--T}, \quad
+n_{\mathrm{CGC}} \quad \text{tripletes C}^+ \text{--G--C},
+\]
+y $n_{\mathrm{Cadj}}$ pares de citosinas consecutivas en la tercera hebra. Podemos aproximar la energía libre de formación a pH determinado con el siguiente esquema de aditividad:
+
+\[
+\Delta G^\circ_{\text{form}}(\mathrm{pH}) 
+\simeq 
+\Delta G_{\mathrm{init}} 
+\;+\; n_{\mathrm{TAT}}\,\Delta G_{\mathrm{TAT}}
+\;+\; n_{\mathrm{CGC}}\,\Delta G_{\mathrm{C^+GC}}
+\;+\; n_{\mathrm{Cadj}}\,\Delta G_{\mathrm{penalizC}}
+\;+\; n_{\mathrm{CGC}}\,\Delta G_{\mathrm{pH-dep}}(\mathrm{pH}).
+\]
+
+Los términos significan:
+
+\begin{itemize}
+    \item $\Delta G_{\mathrm{init}}$: coste de iniciación de la triple hélice.
+    \item $\Delta G_{\mathrm{TAT}}$: contribución por cada triplete T--A--T.
+    \item $\Delta G_{\mathrm{C^+GC}}$: contribución por cada triplete C$^+$--G--C, más negativa que la de T--A--T.
+    \item $\Delta G_{\mathrm{penalizC}}$: penalización (positiva) por cada par de citosinas consecutivas en la tercera hebra.
+    \item $\Delta G_{\mathrm{pH-dep}}(\mathrm{pH})$: término por la protonación de la citosina. Suele expresarse como
+    \[
+        \Delta G_{\mathrm{pH-dep}}(\mathrm{pH}) 
+        \approx 2.303\,R\,T\,\bigl(\text{pK}_a - \mathrm{pH}\bigr)
+    \]
+    (negativo si $\mathrm{pH}<\text{pK}_a$, positivo si $\mathrm{pH}>\text{pK}_a$).
+\end{itemize}
+
+Con esta ecuación se modela el \emph{efecto cooperativo} de la protonación y la formación de enlaces Hoogsteen. A menor pH, se vuelve más negativa la contribución de cada triplete C$^+$--G--C, incrementando la estabilidad del triplex.
+
+\subsection*{Conclusión}
+
+En condiciones de pH ácido, la tercera hebra con citosinas protonadas se une por enlaces de hidrógeno tipo Hoogsteen a una duplex polipurina--polipirimidina, dando lugar a un triplex paralelo. Su estabilidad puede estimarse sumando contribuciones termodinámicas (energía libre de iniciación, energía por cada triplete, penalizaciones por proximidad de bases con carga positiva) y considerando de manera explícita la dependencia con el pH, que gobierna la fracción de citosinas protonadas.
+
+Este modelo proporciona una aproximación razonable para entender y predecir la formación de estructuras triplex en ADN bajo condiciones ácidas, y permite, mediante ajustes de parámetros empíricos, diseñar o evaluar secuencias para triplex-forming oligonucleotides.
+
+\end{document}
